@@ -2,7 +2,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const loginForm = document.getElementById("loginForm");
-
     const emailPhone = document.getElementById("emailPhone");
     const password = document.getElementById("password");
 
@@ -10,7 +9,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const eyeIcon = document.getElementById("eyeIcon");
 
     const loginMessage = document.getElementById("loginMessage");
-
     const forgotPassword = document.getElementById("forgotPassword");
 
     const googleLogin = document.getElementById("googleLogin");
@@ -23,20 +21,12 @@ document.addEventListener("DOMContentLoaded", function () {
             if (password.type === "password") {
 
                 password.type = "text";
-
-                eyeIcon.classList.replace(
-                    "bi-eye",
-                    "bi-eye-slash"
-                );
+                eyeIcon.classList.replace("bi-eye", "bi-eye-slash");
 
             } else {
 
                 password.type = "password";
-
-                eyeIcon.classList.replace(
-                    "bi-eye-slash",
-                    "bi-eye"
-                );
+                eyeIcon.classList.replace("bi-eye-slash", "bi-eye");
 
             }
 
@@ -44,7 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    
     loginForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
@@ -52,25 +41,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const emailValue = emailPhone.value.trim();
         const passwordValue = password.value;
 
-        // Clear previous message
         showMessage("", "");
-
-        // =====================================
-        // CHECK EMPTY FIELDS
-        // =====================================
 
         if (emailValue === "" || passwordValue === "") {
 
-            showMessage(
-                "Please complete all fields.",
-                "error"
-            );
-
+            showMessage("Please complete all fields.", "error");
             return;
 
         }
 
-      
         let accounts = [];
 
         try {
@@ -89,28 +68,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-
         const enteredIdentifier = emailValue.toLowerCase();
 
         function normalizePhone(number) {
-
             return number.replace(/[\s()-]/g, "");
-
         }
 
         const enteredPhone = normalizePhone(emailValue);
 
-        // =====================================
-        // FIND EXISTING ACCOUNT
-        // =====================================
-
         const existingAccount = accounts.find(function (account) {
 
             const savedEmail = (account.email || "").toLowerCase();
-
-            const savedPhone = normalizePhone(
-                account.phone || ""
-            );
+            const savedPhone = normalizePhone(account.phone || "");
 
             return (
                 savedEmail === enteredIdentifier ||
@@ -119,8 +88,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-  
-
         if (!existingAccount) {
 
             showMessage(
@@ -128,10 +95,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 "error"
             );
 
+            emailPhone.value = "";
+            password.value = "";
+            emailPhone.focus();
+
             return;
 
         }
-
 
         if (existingAccount.password !== passwordValue) {
 
@@ -140,10 +110,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 "error"
             );
 
+            password.value = "";
+            password.focus();
+
             return;
 
         }
-
 
         const customerProfile = {
 
@@ -154,40 +126,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
         };
 
-        // Save logged-in customer
         localStorage.setItem(
             "foodpassCustomerProfile",
             JSON.stringify(customerProfile)
         );
 
-        // Display success message
         showMessage(
             "Login successful! Redirecting...",
             "success"
         );
 
-        // Redirect to homepage
         setTimeout(function () {
-
             window.location.href = "home.html";
-
         }, 1000);
 
     });
 
-  
-
     function showMessage(message, type) {
 
         loginMessage.textContent = message;
-
         loginMessage.className = "login-message " + type;
 
     }
-
-    // =====================================
-    // FORGOT PASSWORD
-    // =====================================
 
     if (forgotPassword) {
 
@@ -203,26 +163,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-  
-
     if (googleLogin) {
 
         googleLogin.addEventListener("click", function () {
-
             alert("Google login will be available soon.");
-
         });
 
     }
 
- 
-
     if (facebookLogin) {
 
         facebookLogin.addEventListener("click", function () {
-
             alert("Facebook login will be available soon.");
-
         });
 
     }
