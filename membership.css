@@ -1,0 +1,651 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f7f8fa;
+    color: #222;
+    margin: 0;
+}
+
+.foodpass-navbar {
+    background: #ffffff;
+    padding: 12px 35px;
+    border-bottom: 1px solid #f0e9e2;
+}
+
+.foodpass-navbar .navbar-brand img {
+    width: 175px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.foodpass-navbar .nav-link {
+    color: #222;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 18px !important;
+    transition: 0.2s ease;
+}
+
+.foodpass-navbar .nav-link:hover,
+.foodpass-navbar .nav-link.active {
+    color: #ff7625;
+}
+
+.foodpass-navbar .nav-link.active {
+    border-bottom: 2px solid #ff7625;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-icons a {
+    color: #222;
+    font-size: 22px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.nav-icons a:hover,
+.nav-icons a.active {
+    color: #ff7625;
+}
+
+.membership-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 35px auto;
+     
+    padding: 90px 30px 40px;
+}
+
+.membership-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    gap: 45px;
+    align-items: stretch;
+}
+
+.premium-card {
+    background: #fff6e5;
+    border: 1px solid #f5e8d0;
+    border-radius: 16px;
+    padding: 35px 32px;
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+      margin-top: 60px;
+}
+
+.premium-heading {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.crown-icon {
+    width: 90px;
+    min-width: 90px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e86a0a;
+    font-size: 65px;
+}
+
+.premium-heading h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 7px;
+    color: #222;
+}
+
+.membership-price {
+    font-size: 16px;
+    margin: 0;
+    color: #222;
+}
+
+.membership-price strong {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.membership-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    margin: 12px 0 30px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.benefit-item i {
+    color: #28744d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.membership-action {
+    margin-top: auto;
+}
+
+.subscribe-btn {
+    width: 100%;
+    background: #f36b08;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 15px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.subscribe-btn:hover {
+    background: #dc5d00;
+    transform: translateY(-1px);
+}
+
+.subscribe-btn.subscribed {
+    background: #28744d;
+}
+
+.membership-status {
+    text-align: center;
+    font-size: 12px;
+    color: #28744d;
+    font-weight: 500;
+    margin: 10px 0 0;
+}
+
+.rewards-section {
+    padding: 20px 0;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 24px;
+    color: #222;
+}
+
+.rewards-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.points-card {
+    background: #087333;
+    background: linear-gradient(135deg, #087b37, #005b28);
+    color: #fff;
+    border-radius: 15px;
+    padding: 25px 24px;
+    min-height: 185px;
+    box-shadow: 0 4px 12px rgba(0, 91, 40, 0.12);
+}
+
+.reward-label {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 18px;
+}
+
+.points-value {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+.points-value span {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.points-value small {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.points-equivalent {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    color: #e8f5ec;
+}
+
+.vouchers-card {
+    background: #fff6e5;
+    border: 1px solid #f5e8d0;
+    border-radius: 15px;
+    padding: 25px 24px;
+    min-height: 185px;
+}
+
+.vouchers-card .reward-label {
+    color: #333;
+}
+
+.vouchers-card h3 {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #222;
+}
+
+.view-vouchers-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #28744d;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.view-vouchers-btn:hover {
+    color: #145d37;
+    text-decoration: underline;
+}
+
+.how-it-works {
+    margin-top: 65px;
+}
+
+.how-it-works .section-title {
+    margin-bottom: 38px;
+}
+
+.steps-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.reward-step {
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+}
+
+.step-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 30px;
+}
+
+.step-icon i {
+    transition: 0.2s ease;
+}
+
+.reward-step:hover .step-icon i {
+    color: #ff7625;
+    transform: translateY(-3px);
+}
+
+.reward-step p {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+    white-space: nowrap;
+}
+
+.step-arrow {
+    padding-top: 17px;
+    color: #e2ded7;
+    font-size: 20px;
+}
+
+.how-description {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 25px 0 0;
+}
+
+.membership-modal {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.membership-modal .modal-body {
+    padding: 35px;
+}
+
+.modal-crown {
+    font-size: 50px;
+    color: #ed720b;
+    margin-bottom: 12px;
+}
+
+.membership-modal h4 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.membership-modal p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.subscription-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff6e5;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 22px 0;
+    font-size: 13px;
+}
+
+.subscription-summary strong {
+    color: #e86a0a;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.cancel-btn,
+.confirm-subscribe-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+}
+
+.cancel-btn {
+    background: #f1f1f1;
+    color: #444;
+}
+
+.confirm-subscribe-btn {
+    background: #f36b08;
+    color: #fff;
+    transition: 0.2s ease;
+}
+
+.confirm-subscribe-btn:hover {
+    background: #dc5d00;
+}
+
+.membership-modal .modal-header {
+    padding: 22px 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.membership-modal .modal-header .modal-title {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.voucher-subtitle {
+    margin: 5px 0 0 !important;
+    font-size: 12px !important;
+}
+
+.voucher-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.voucher-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #f1e5d4;
+    border-radius: 10px;
+    background: #fffaf1;
+}
+
+.voucher-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.voucher-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0dc;
+    color: #ed720b;
+    font-size: 21px;
+}
+
+.voucher-info h6 {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.voucher-info p {
+    font-size: 11px;
+    margin: 0;
+}
+
+.voucher-status {
+    color: #28744d;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.no-vouchers {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.no-vouchers i {
+    font-size: 40px;
+    color: #d5c5ae;
+}
+
+.no-vouchers h6 {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.no-vouchers p {
+    font-size: 12px;
+}
+
+.success-content {
+    padding: 40px 30px !important;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e5f5eb;
+    color: #28744d;
+    font-size: 35px;
+}
+
+.success-content .confirm-subscribe-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+@media (max-width: 991px) {
+    .foodpass-navbar {
+        padding: 12px 20px;
+    }
+
+    .foodpass-navbar .navbar-nav {
+        margin: 15px 0;
+    }
+
+    .nav-icons {
+        padding: 12px 0;
+        justify-content: flex-start;
+    }
+
+    .membership-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .premium-card {
+        min-height: auto;
+    }
+
+    .rewards-section {
+        padding: 10px 0;
+    }
+
+    .how-it-works {
+        margin-top: 45px;
+    }
+}
+
+@media (max-width: 576px) {
+    .membership-container {
+        margin: 20px auto;
+        padding: 0 15px 30px;
+    }
+
+    .premium-card {
+        padding: 25px 20px;
+    }
+
+    .premium-heading {
+        gap: 12px;
+    }
+
+    .crown-icon {
+        width: 65px;
+        min-width: 65px;
+        height: 65px;
+        font-size: 48px;
+    }
+
+    .premium-heading h2 {
+        font-size: 19px;
+    }
+
+    .membership-price {
+        font-size: 14px;
+    }
+
+    .benefit-item {
+        font-size: 12px;
+        gap: 10px;
+    }
+
+    .rewards-cards {
+        gap: 12px;
+    }
+
+    .points-card,
+    .vouchers-card {
+        padding: 18px 14px;
+        min-height: 155px;
+    }
+
+    .reward-label {
+        font-size: 11px;
+        margin-bottom: 14px;
+    }
+
+    .points-value span,
+    .vouchers-card h3 {
+        font-size: 29px;
+    }
+
+    .points-value small {
+        font-size: 13px;
+    }
+
+    .points-equivalent,
+    .view-vouchers-btn {
+        font-size: 12px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .steps-container {
+        gap: 3px;
+    }
+
+    .step-icon {
+        width: 40px;
+        height: 45px;
+        font-size: 24px;
+    }
+
+    .reward-step p {
+        font-size: 9px;
+    }
+
+    .step-arrow {
+        font-size: 13px;
+        padding-top: 13px;
+    }
+
+    .how-it-works {
+        margin-top: 40px;
+    }
+
+    .how-it-works .section-title {
+        margin-bottom: 25px;
+    }
+
+    .membership-modal .modal-body {
+        padding: 25px 20px;
+    }
+
+    .voucher-item {
+        padding: 12px;
+    }
+
+    .voucher-info h6 {
+        font-size: 11px;
+    }
+}

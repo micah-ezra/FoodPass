@@ -1,0 +1,621 @@
+body {
+    background: #f7f8fa;
+    color: #333;
+}
+
+.profile-page {
+    padding: 90px 0 70px;
+    min-height: 100vh;
+}
+.profile-heading {
+    margin-bottom: 28px;
+       margin-top: 50px;
+}
+
+.page-eyebrow {
+    color: #ff7625;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.profile-heading h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* =====================================
+   PROFILE OVERVIEW
+===================================== */
+
+.profile-overview {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 30px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 28px;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.035);
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    border-radius: 50%;
+    background: #fff0e6;
+    color: #ff7625;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+}
+
+.profile-overview-info {
+    flex: 1;
+}
+
+.profile-overview-info h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #252525;
+}
+
+.profile-overview-info p {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #218653;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.account-status i {
+    font-size: 12px;
+}
+
+.edit-profile-btn {
+    background: #ff7625;
+    color: #fff;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.edit-profile-btn:hover {
+    background: #e96518;
+    color: #fff;
+}
+
+
+/* =====================================
+   PROFILE CARDS
+===================================== */
+
+.profile-content {
+    align-items: flex-start;
+}
+
+.profile-card {
+    background: #fff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.025);
+}
+
+.profile-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.profile-section-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 9px;
+    background: #fff0e6;
+    color: #ff7625;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.profile-card-heading h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #292929;
+    margin-bottom: 4px;
+}
+
+.profile-card-heading p {
+    font-size: 11px;
+    color: #999;
+    margin: 0;
+}
+
+
+/* =====================================
+   PERSONAL INFORMATION
+===================================== */
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 25px;
+    margin-bottom: 22px;
+}
+
+.detail-item {
+    min-width: 0;
+}
+
+.detail-label {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 6px;
+}
+
+.detail-item p {
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #ff7625;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.profile-text-link:hover {
+    color: #e96518;
+    gap: 11px;
+}
+
+
+/* =====================================
+   DELIVERY ADDRESS
+===================================== */
+
+.address-content {
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 9px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.address-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ff7625;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.address-content > p {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.address-contact {
+    color: #888 !important;
+    font-size: 11px !important;
+    margin-bottom: 0 !important;
+}
+
+
+/* =====================================
+   ORDER SUMMARY
+===================================== */
+
+.order-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.order-summary-item {
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 9px;
+    padding: 17px 10px;
+    text-align: center;
+}
+
+.order-summary-item > i {
+    font-size: 21px;
+    color: #ff7625;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.order-summary-item h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #292929;
+}
+
+.order-summary-item p {
+    font-size: 10px;
+    color: #999;
+    margin: 0;
+}
+
+
+/* =====================================
+   MEMBERSHIP
+===================================== */
+
+.membership-content {
+    background: #fff8f2;
+    border: 1px solid #ffe4d2;
+    border-radius: 10px;
+    padding: 22px 17px;
+    text-align: center;
+}
+
+.membership-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ff7625;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 13px;
+}
+
+.membership-content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 9px;
+}
+
+.membership-status {
+    display: inline-block;
+    background: #fff;
+    color: #ff7625;
+    border: 1px solid #ffdcc7;
+    border-radius: 30px;
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.membership-content p {
+    color: #888;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.membership-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 7px;
+    background: #ff7625;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.membership-btn:hover {
+    background: #e96518;
+    color: #fff;
+}
+
+
+/* =====================================
+   ACCOUNT LINKS
+===================================== */
+
+.account-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.account-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 2px;
+    color: #555;
+    text-decoration: none;
+    font-size: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: 0.2s ease;
+}
+
+.account-links a:last-child {
+    border-bottom: none;
+}
+
+.account-links a > i:first-child {
+    color: #ff7625;
+    font-size: 17px;
+}
+
+.account-links a span {
+    flex: 1;
+}
+
+.account-links a > i:last-child {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.account-links a:hover {
+    color: #ff7625;
+}
+
+
+/* =====================================
+   LOGOUT CARD
+===================================== */
+
+.logout-card {
+    background: #fff;
+    border: 1px solid #f1e2dc;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.025);
+}
+
+.logout-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.logout-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 9px;
+    background: #fff0e6;
+    color: #ff7625;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.logout-content h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.logout-content p {
+    font-size: 11px;
+    color: #999;
+    margin: 0;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #f1d1c2;
+    background: #fff;
+    color: #d9534f;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #fff3f1;
+    border-color: #d9534f;
+}
+
+
+/* =====================================
+   LOGOUT MODAL
+===================================== */
+
+.logout-modal {
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.logout-modal-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff0e6;
+    color: #ff7625;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin: 10px auto 18px;
+}
+
+.logout-modal h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.logout-modal p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.logout-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cancel-logout,
+.confirm-logout {
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cancel-logout {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #555;
+}
+
+.confirm-logout {
+    background: #ff7625;
+    border: 1px solid #ff7625;
+    color: #fff;
+}
+
+.confirm-logout:hover {
+    background: #e96518;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 991px) {
+
+    .profile-page {
+        padding-top: 35px;
+    }
+
+    .profile-overview {
+        padding: 23px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .profile-page {
+        padding: 28px 0 45px;
+    }
+
+    .profile-heading h1 {
+        font-size: 25px;
+    }
+
+    .profile-overview {
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .profile-avatar {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        font-size: 34px;
+    }
+
+    .profile-overview-info {
+        width: calc(100% - 85px);
+        flex: none;
+    }
+
+    .profile-overview-info h2 {
+        font-size: 17px;
+    }
+
+    .edit-profile-btn {
+        width: 100%;
+        text-align: center;
+        margin-top: 5px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .order-summary {
+        gap: 7px;
+    }
+
+    .order-summary-item {
+        padding: 14px 5px;
+    }
+
+    .order-summary-item h4 {
+        font-size: 17px;
+    }
+
+    .order-summary-item p {
+        font-size: 9px;
+    }
+
+    .logout-modal-actions {
+        flex-direction: column;
+    }
+
+    .cancel-logout,
+    .confirm-logout {
+        width: 100%;
+    }
+
+}

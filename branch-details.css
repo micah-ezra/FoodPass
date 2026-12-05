@@ -1,0 +1,569 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --food-orange: #ff7625;
+    --food-dark: #202020;
+    --food-gray: #eeeeee;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #171717;
+}
+
+.branch-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.food-navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 10px 0;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    position: relative;
+    z-index: 100;
+}
+
+.food-logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: bold;
+
+    color: var(--food-orange) !important;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #e9e9e9;
+
+    color: var(--food-orange);
+    font-size: 25px;
+}
+
+.food-navbar .navbar-nav {
+    gap: 28px;
+}
+
+.food-navbar .nav-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #171717;
+}
+
+.food-navbar .nav-link:hover,
+.food-navbar .nav-link.active {
+    color: var(--food-orange);
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-icons a {
+    position: relative;
+    color: #171717;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.nav-icons a:hover {
+    color: var(--food-orange);
+}
+
+.cart-icon span {
+    position: absolute;
+    top: -8px;
+    right: -9px;
+
+    min-width: 17px;
+    height: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 4px;
+    border-radius: 50%;
+
+    background: var(--food-orange);
+    color: white;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.branch-content {
+    width: 100%;
+    padding: 25px clamp(15px, 3vw, 45px) 55px;
+}
+
+.back-section {
+    margin-bottom: 22px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #555555;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: var(--food-orange);
+}
+
+.branch-hero {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.branch-cover {
+    width: 100%;
+    height: 350px;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 12px;
+    background: #dddddd;
+}
+
+.branch-cover img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+}
+
+.branch-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.78),
+        rgba(0, 0, 0, 0.05)
+    );
+}
+
+.branch-cover-info {
+    position: absolute;
+    left: 35px;
+    bottom: 30px;
+
+    color: #ffffff;
+}
+
+.branch-label {
+    display: inline-block;
+
+    padding: 6px 12px;
+    margin-bottom: 10px;
+
+    border-radius: 5px;
+
+    background: var(--food-orange);
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.branch-cover-info h1 {
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.branch-cover-info p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.branch-information {
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.branch-info-card {
+    width: 100%;
+    height: 100%;
+
+    padding: 28px;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+.branch-info-card h4 {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.info-description {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 17px 0;
+
+    border-top: 1px solid #eeeeee;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+    background: #fff1e8;
+
+    color: var(--food-orange);
+    font-size: 19px;
+}
+
+.info-item h6 {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.info-item p {
+    color: #777777;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.branch-action-card {
+    width: 100%;
+    height: 100%;
+
+    padding: 30px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+
+    background: #fffaf6;
+}
+
+.action-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+    background: #ffe6d5;
+
+    color: var(--food-orange);
+    font-size: 30px;
+}
+
+.branch-action-card h4 {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.branch-action-card p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+.btn-menu {
+    width: 100%;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 7px;
+
+    background: var(--food-orange);
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.btn-menu:hover {
+    background: #e96317;
+    color: #ffffff;
+}
+
+.btn-back {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+
+    color: #555555;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.btn-back:hover {
+    color: var(--food-orange);
+}
+
+.branch-services {
+    width: 100%;
+}
+
+.branch-services h4 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.service-card {
+    height: 100%;
+    min-height: 145px;
+
+    padding: 22px;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    transition: 0.2s;
+}
+
+.service-card:hover {
+    border-color: var(--food-orange);
+    transform: translateY(-3px);
+}
+
+.service-card i {
+    color: var(--food-orange);
+    font-size: 25px;
+}
+
+.service-card h6 {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 12px 0 7px;
+}
+
+.service-card p {
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+@media (max-width: 991.98px) {
+
+    .food-navbar .navbar-nav {
+        gap: 10px;
+    }
+
+    .nav-icons {
+        margin-top: 12px;
+        margin-bottom: 10px;
+    }
+
+    .branch-cover {
+        height: 300px;
+    }
+
+    .branch-action-card {
+        min-height: 300px;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .food-navbar {
+        min-height: 60px;
+        padding: 7px 0;
+    }
+
+    .food-logo {
+        font-size: 23px;
+    }
+
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 21px;
+    }
+
+    .food-navbar .navbar-nav {
+        gap: 0;
+        padding-top: 12px;
+    }
+
+    .food-navbar .nav-link {
+        padding: 10px 5px;
+        font-size: 13px;
+    }
+
+    .nav-icons {
+        gap: 25px;
+        padding: 12px 5px;
+    }
+
+    .nav-icons a {
+        font-size: 21px;
+    }
+
+    .branch-content {
+        padding: 20px 15px 35px;
+    }
+
+    .branch-cover {
+        height: 260px;
+        border-radius: 9px;
+    }
+
+    .branch-cover-info {
+        left: 20px;
+        bottom: 20px;
+        right: 15px;
+    }
+
+    .branch-cover-info h1 {
+        font-size: 27px;
+    }
+
+    .branch-cover-info p {
+        font-size: 12px;
+    }
+
+    .branch-info-card {
+        padding: 20px;
+    }
+
+    .branch-info-card h4 {
+        font-size: 19px;
+    }
+
+    .branch-action-card {
+        min-height: auto;
+        padding: 25px 20px;
+    }
+
+    .branch-services h4 {
+        font-size: 18px;
+    }
+
+}
+
+
+
+@media (max-width: 575.98px) {
+
+    .branch-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .branch-cover {
+        height: 220px;
+    }
+
+    .branch-cover-info {
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .branch-cover-info h1 {
+        font-size: 23px;
+    }
+
+    .branch-label {
+        font-size: 9px;
+    }
+
+    .branch-info-card {
+        padding: 17px;
+    }
+
+    .service-card {
+        min-height: auto;
+        padding: 18px;
+    }
+
+}

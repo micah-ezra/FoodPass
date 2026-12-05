@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | FoodPass</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg food-navbar">
+        <div class="container-fluid px-3 px-lg-4">
+
+             <a class="navbar-brand food-logo" href="home.html">
+                <span class="logo-icon">
+                     <img src="foodPass-logo.png" alt="FoodPass Logo" class="foodpass-logo">
+                </i></span>
+                <span>FoodPass</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#foodNavbar"
+                aria-controls="foodNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="foodNavbar">
+
+                <!-- NAVIGATION LINKS -->
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="branches.html">Branches</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="membership.html">Membership</a>
+                    </li>
+
+                </ul>
+
+                <!-- NAVIGATION ICONS -->
+                <div class="nav-icons">
+
+                    <a href="notifications.html" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                    </a>
+
+                    <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
+                        <i class="bi bi-cart3"></i>
+                        <span id="cartCount">0</span>
+                    </a>
+
+                    <!-- ACTIVE SETTINGS ICON -->
+                    <a href="settings.html"
+                        class="active"
+                        aria-label="Settings"
+                        aria-current="page">
+                        <i class="bi bi-gear"></i>
+                    </a>
+
+                    <a href="profile.html" class="profile-nav" aria-label="Profile">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="navbarUserName">Guest</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- SETTINGS PAGE -->
+    <main class="settings-page">
+        <div class="container">
+
+            <!-- PAGE HEADING -->
+            <div class="settings-heading">
+                <p class="page-eyebrow">ACCOUNT</p>
+                <h1>Settings</h1>
+                <p class="page-description">
+                    Manage your profile and account preferences.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- SETTINGS MENU -->
+                <aside class="col-lg-3">
+                    <div class="settings-menu">
+
+                        <a href="#profile-section" class="settings-menu-link active">
+                            <i class="bi bi-person"></i>
+                            <span>Profile Information</span>
+                        </a>
+
+                        <a href="#address-section" class="settings-menu-link">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Delivery Address</span>
+                        </a>
+
+                        <a href="#password-section" class="settings-menu-link">
+                            <i class="bi bi-lock"></i>
+                            <span>Change Password</span>
+                        </a>
+
+                        <a href="#notifications-section" class="settings-menu-link">
+                            <i class="bi bi-bell"></i>
+                            <span>Notifications</span>
+                        </a>
+
+                    </div>
+                </aside>
+
+
+                <!-- SETTINGS CONTENT -->
+                <section class="col-lg-9">
+
+                    <!-- PROFILE INFORMATION -->
+                    <div class="settings-card" id="profile-section">
+
+                        <div class="section-heading">
+                            <div class="section-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div>
+                                <h2>Profile Information</h2>
+                                <p>Update your personal account details.</p>
+                            </div>
+                        </div>
+
+                        <form id="profileForm">
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="customerName">
+                                        Full Name
+                                    </label>
+                                    <input type="text" class="form-control"
+                                        id="customerName"
+                                        placeholder="Enter your full name"
+                                        required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="customerEmail">
+                                        Email Address
+                                    </label>
+                                    <input type="email" class="form-control"
+                                        id="customerEmail"
+                                        placeholder="Enter your email"
+                                        required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="customerPhone">
+                                        Phone Number
+                                    </label>
+                                    <input type="tel" class="form-control"
+                                        id="customerPhone"
+                                        placeholder="e.g. 09XXXXXXXXX">
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-check2"></i>
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+
+                    <!-- DELIVERY ADDRESS -->
+                    <div class="settings-card" id="address-section">
+
+                        <div class="section-heading">
+                            <div class="section-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+
+                            <div>
+                                <h2>Delivery Address</h2>
+                                <p>Set the address where you usually receive your orders.</p>
+                            </div>
+                        </div>
+
+                        <form id="addressForm">
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="addressLabel">
+                                        Address Label
+                                    </label>
+                                    <select class="form-select" id="addressLabel">
+                                        <option value="Home">Home</option>
+                                        <option value="Work">Work</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="addressPhone">
+                                        Contact Number
+                                    </label>
+                                    <input type="tel" class="form-control"
+                                        id="addressPhone"
+                                        placeholder="Enter contact number">
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label" for="streetAddress">
+                                        House No. / Street / Barangay
+                                    </label>
+                                    <input type="text" class="form-control"
+                                        id="streetAddress"
+                                        placeholder="Enter house number, street, and barangay">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="addressCity">
+                                        City / Municipality
+                                    </label>
+                                    <input type="text" class="form-control"
+                                        id="addressCity"
+                                        placeholder="Enter city or municipality">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="addressProvince">
+                                        Province
+                                    </label>
+                                    <input type="text" class="form-control"
+                                        id="addressProvince"
+                                        placeholder="Enter province">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="addressPostal">
+                                        Postal Code
+                                    </label>
+                                    <input type="text" class="form-control"
+                                        id="addressPostal"
+                                        placeholder="Enter postal code">
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label" for="addressNotes">
+                                        Delivery Notes (Optional)
+                                    </label>
+                                    <textarea class="form-control"
+                                        id="addressNotes" rows="3"
+                                        placeholder="Landmarks or instructions for the rider"></textarea>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-check2"></i>
+                                    Save Address
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+
+                    <!-- CHANGE PASSWORD -->
+                    <div class="settings-card" id="password-section">
+
+                        <div class="section-heading">
+                            <div class="section-icon">
+                                <i class="bi bi-lock"></i>
+                            </div>
+
+                            <div>
+                                <h2>Change Password</h2>
+                                <p>Choose a strong password to help protect your account.</p>
+                            </div>
+                        </div>
+
+                        <form id="passwordForm">
+
+                            <div class="row g-3">
+
+                                <div class="col-12">
+                                    <label class="form-label" for="currentPassword">
+                                        Current Password
+                                    </label>
+
+                                    <div class="password-input-wrap">
+                                        <input type="password" class="form-control"
+                                            id="currentPassword"
+                                            placeholder="Enter current password"
+                                            required>
+
+                                        <button type="button" class="password-toggle"
+                                            data-target="currentPassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="newPassword">
+                                        New Password
+                                    </label>
+
+                                    <div class="password-input-wrap">
+                                        <input type="password" class="form-control"
+                                            id="newPassword"
+                                            placeholder="Enter new password"
+                                            minlength="8" required>
+
+                                        <button type="button" class="password-toggle"
+                                            data-target="newPassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="confirmPassword">
+                                        Confirm New Password
+                                    </label>
+
+                                    <div class="password-input-wrap">
+                                        <input type="password" class="form-control"
+                                            id="confirmPassword"
+                                            placeholder="Confirm new password"
+                                            minlength="8" required>
+
+                                        <button type="button" class="password-toggle"
+                                            data-target="confirmPassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <p class="password-hint">
+                                Use at least 8 characters for your new password.
+                            </p>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-shield-check"></i>
+                                    Update Password
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+
+                    <!-- NOTIFICATIONS -->
+                    <div class="settings-card" id="notifications-section">
+
+                        <div class="section-heading">
+                            <div class="section-icon">
+                                <i class="bi bi-bell"></i>
+                            </div>
+
+                            <div>
+                                <h2>Notifications</h2>
+                                <p>Choose which updates you want to receive.</p>
+                            </div>
+                        </div>
+
+                        <div class="notification-option">
+                            <div>
+                                <h3>Order Updates</h3>
+                                <p>Receive updates about your order status and delivery.</p>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox"
+                                    role="switch" id="orderNotifications" checked>
+                            </div>
+                        </div>
+
+                        <div class="notification-option">
+                            <div>
+                                <h3>Promotions and Offers</h3>
+                                <p>Get notified about discounts, promos, and special offers.</p>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox"
+                                    role="switch" id="promoNotifications">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-save" id="saveNotifications">
+                                <i class="bi bi-check2"></i>
+                                Save Preferences
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="settings.js"></script>
+
+</body>
+</html>

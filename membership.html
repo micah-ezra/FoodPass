@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodPass | Membership & Rewards</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="membership.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg food-navbar">
+        <div class="container-fluid px-3 px-lg-4">
+
+             <a class="navbar-brand food-logo" href="home.html">
+                <span class="logo-icon">
+                     <img src="foodPass-logo.png" alt="FoodPass Logo" class="foodpass-logo">
+                </i></span>
+                <span>FoodPass</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#foodNavbar"
+                aria-controls="foodNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="foodNavbar">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="branches.html">Branches</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html" aria-current="page">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Orders</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="membership.html">Membership</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <a href="notifications.html" aria-label="Notifications"><i class="bi bi-bell"></i></a>
+                    <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
+                        <i class="bi bi-cart3"></i>
+                        <span id="cartCount">0</span>
+                    </a>
+                    <a href="settings.html" aria-label="Settings"><i class="bi bi-gear"></i></a>
+                    <a href="profile.html" class="profile-nav" aria-label="Profile">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="navbarUserName">Guest</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="membership-container">
+
+        <div class="membership-layout">
+
+            <!-- PREMIUM MEMBERSHIP CARD -->
+            <section class="premium-card">
+
+                <div class="premium-heading">
+
+                    <div class="crown-icon">
+                        <i class="bi bi-crown-fill"></i>
+                    </div>
+
+                    <div>
+                        <h2>FoodPass Premium</h2>
+                        <p class="membership-price">
+                            <strong>₱99</strong> / month
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="membership-benefits">
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Exclusive member discounts</span>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Double loyalty points</span>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Member-only food deals</span>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Priority ordering</span>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Free/discounted delivery</span>
+                    </div>
+
+                    <div class="benefit-item">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Exclusive vouchers</span>
+                    </div>
+
+                </div>
+
+
+                <div class="membership-action">
+
+                    <button type="button" class="subscribe-btn" id="subscribeBtn">
+                        Subscribe Now
+                    </button>
+
+                    <p class="membership-status" id="membershipStatus"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- REWARDS SECTION -->
+            <section class="rewards-section">
+
+                <h2 class="section-title">My Rewards</h2>
+
+                <div class="rewards-cards">
+
+                    <!-- POINTS CARD -->
+                    <div class="points-card">
+
+                        <p class="reward-label">Available Points</p>
+
+                        <div class="points-value">
+                            <span id="pointsValue">1,250</span>
+                            <small>pts</small>
+                        </div>
+
+                        <p class="points-equivalent">
+                            <i class="bi bi-coin"></i>
+                            <span id="pointsEquivalent">₱125.00</span>
+                        </p>
+
+                    </div>
+
+
+                    <!-- VOUCHER CARD -->
+                    <div class="vouchers-card">
+
+                        <p class="reward-label">Available Vouchers</p>
+
+                        <h3 id="voucherCount">3</h3>
+
+                        <button type="button"
+                            class="view-vouchers-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#vouchersModal">
+                            View All
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HOW IT WORKS -->
+                <div class="how-it-works">
+
+                    <h2 class="section-title">How it works</h2>
+
+                    <div class="steps-container">
+
+                        <div class="reward-step">
+                            <div class="step-icon">
+                                <i class="bi bi-cart4"></i>
+                            </div>
+                            <p>Order</p>
+                        </div>
+
+                        <div class="step-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+
+                        <div class="reward-step">
+                            <div class="step-icon">
+                                <i class="bi bi-star"></i>
+                            </div>
+                            <p>Earn Points</p>
+                        </div>
+
+                        <div class="step-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+
+                        <div class="reward-step">
+                            <div class="step-icon">
+                                <i class="bi bi-ticket-perforated"></i>
+                            </div>
+                            <p>Redeem</p>
+                        </div>
+
+                        <div class="step-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+
+                        <div class="reward-step">
+                            <div class="step-icon">
+                                <i class="bi bi-gift"></i>
+                            </div>
+                            <p>Enjoy Rewards</p>
+                        </div>
+
+                    </div>
+
+                    <p class="how-description">
+                        Order your favorite meals, collect loyalty points,
+                        redeem rewards, and enjoy exclusive FoodPass benefits.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- SUBSCRIPTION MODAL -->
+    <div class="modal fade" id="subscribeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content membership-modal">
+
+                <div class="modal-body text-center">
+
+                    <div class="modal-crown">
+                        <i class="bi bi-crown-fill"></i>
+                    </div>
+
+                    <h4>Join FoodPass Premium!</h4>
+
+                    <p>
+                        Enjoy exclusive discounts, double loyalty points,
+                        member-only deals, and more.
+                    </p>
+
+                    <div class="subscription-summary">
+                        <span>FoodPass Premium</span>
+                        <strong>₱99 / month</strong>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button"
+                            class="cancel-btn"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="button"
+                            class="confirm-subscribe-btn"
+                            id="confirmSubscribeBtn">
+                            Confirm Subscription
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- VOUCHERS MODAL -->
+    <div class="modal fade" id="vouchersModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content membership-modal">
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title">My Vouchers</h5>
+                        <p class="voucher-subtitle">
+                            Use your available vouchers on your next order.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="voucher-list" id="voucherList">
+
+                        <!-- Vouchers are rendered by JavaScript -->
+
+                    </div>
+
+                    <div class="no-vouchers" id="noVouchers" hidden>
+                        <i class="bi bi-ticket-perforated"></i>
+                        <h6>No available vouchers</h6>
+                        <p>Check back later for new FoodPass rewards.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SUCCESS MESSAGE MODAL -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content membership-modal">
+                <div class="modal-body text-center success-content">
+
+                    <div class="success-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <h4>You're a FoodPass Premium Member!</h4>
+
+                    <p>
+                        Your membership has been activated successfully.
+                        Enjoy your exclusive FoodPass benefits!
+                    </p>
+
+                    <button type="button"
+                        class="confirm-subscribe-btn"
+                        data-bs-dismiss="modal">
+                        Continue
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="membership.js"></script>
+
+</body>
+</html>

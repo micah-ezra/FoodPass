@@ -1,0 +1,309 @@
+
+/* =========================================
+   FOODPASS SHARED NAVIGATION
+========================================= */
+
+:root {
+    --food-orange: #ff7625;
+    --food-orange-dark: #e9681d;
+    --food-orange-light: #fff2e9;
+    --food-dark: #242424;
+    --food-text: #333333;
+    --food-muted: #858585;
+    --food-border: #eeeeee;
+    --food-white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.food-navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 8px 0;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.035);
+}
+
+/* Logo */
+
+.food-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-right: 20px;
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+
+    color: #ff7625 !important;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #fff2e9;
+
+    color: #ff7625;
+    font-size: 23px;
+}
+
+/* Navigation Links */
+
+.food-navbar .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.food-navbar .nav-link {
+    position: relative;
+
+    padding: 18px 0 !important;
+
+    color: #333333;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 0.25s ease;
+}
+
+.food-navbar .nav-link:hover,
+.food-navbar .nav-link.active {
+    color: #ff7625;
+}
+
+/* Active Link Underline */
+
+.food-navbar .nav-link.active::after {
+    content: "";
+
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #ff7625;
+    border-radius: 5px;
+}
+
+/* Right-side Icons */
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-icons a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #333333;
+    font-size: 21px;
+    text-decoration: none;
+
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-icons a:hover {
+    color: #ff7625;
+    transform: translateY(-2px);
+}
+
+/* Cart Counter */
+
+.cart-icon span {
+    position: absolute;
+    top: -8px;
+    right: -9px;
+
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #ff7625;
+
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* Mobile Toggle */
+
+.food-navbar .navbar-toggler {
+    border: none;
+    padding: 5px 8px;
+
+    color: #242424;
+    font-size: 27px;
+
+    box-shadow: none;
+}
+
+.food-navbar .navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* Desktop */
+
+@media (min-width: 1200px) {
+    .food-navbar .navbar-nav {
+        gap: 38px;
+    }
+
+    .nav-icons {
+        gap: 25px;
+    }
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 991.98px) {
+    .food-navbar {
+        min-height: 68px;
+    }
+
+    .food-navbar .navbar-collapse {
+        padding: 15px 0 12px;
+        background: #ffffff;
+    }
+
+    .food-navbar .navbar-nav {
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .food-navbar .nav-link {
+        width: 100%;
+        padding: 10px 5px !important;
+        font-size: 13px;
+    }
+
+    .food-navbar .nav-link.active::after {
+        display: none;
+    }
+
+    .nav-icons {
+        justify-content: flex-start;
+        gap: 25px;
+
+        padding: 15px 5px 5px;
+        margin-top: 10px;
+
+        border-top: 1px solid #eeeeee;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+    .food-logo {
+        font-size: 23px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 21px;
+    }
+
+    .nav-icons {
+        gap: 23px;
+    }
+}
+
+@media (max-width: 360px) {
+    .food-logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
+    }
+
+    .nav-icons {
+        gap: 20px;
+    }
+}
+/* Active Navigation Icon */
+.nav-icons a.active {
+    color: #ff7625 !important;
+}
+
+.nav-icons a.active i {
+    color: #ff7625 !important;
+}
+
+/* Hover Effect */
+.nav-icons a:hover,
+.nav-icons a:hover i {
+    color: #ff7625;
+    transition: 0.2s ease;
+}
+
+/* Profile Icon and Name */
+.profile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #333;
+    gap: 3px;
+}
+
+.profile-nav i {
+    font-size: 22px;
+}
+
+.profile-nav span {
+    font-size: 11px;
+    font-weight: 500;
+    max-width: 90px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.profile-nav:hover,
+.profile-nav.active {
+    color: #ff7625;
+}
+
+.foodpass-logo {
+    width: 160px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}

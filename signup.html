@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>FoodPass | Sign Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+<div class="container-fluid p-0 signup-page">
+
+    <div class="row g-0 min-vh-100">
+
+        <!-- FOOD IMAGE: DESKTOP -->
+        <div class="col-lg-5 d-none d-lg-flex signup-image-section">
+            <div class="image-overlay">
+                <h1>FoodPass</h1>
+                <p>Good food. Great moments.</p>
+            </div>
+        </div>
+
+        <!-- SIGNUP SECTION -->
+        <div class="col-12 col-lg-7 signup-form-section">
+
+            <div class="signup-content">
+               <!-- MOBILE LOGO -->
+                <div class="mobile-logo">
+                    <div class="logo-icon">
+                        <img
+                                src="foodPass-logo.png"
+                                alt="FoodPass Logo"
+                                class="foodpass-logo"
+                                >
+                        </div>
+
+                    <h2>FoodPass</h2>
+                </div>
+            
+                <!-- DESKTOP LOGO -->
+                <div class="desktop-logo">
+                    <div class="logo-icon">
+                        <img src="foodPass-logo.png" alt="FoodPass Logo" class="foodpass-logo">
+                    </div>
+                    <h2>FoodPass</h2>
+                </div>
+
+                <!-- HEADING -->
+                <div class="signup-heading">
+                    <h3>Create your account</h3>
+                    <p>Sign up to get started.</p>
+                </div>
+
+                <!-- SIGNUP FORM -->
+                <form id="signupForm">
+
+                    <!-- FULL NAME -->
+                    <div class="input-group custom-input">
+                        <span class="input-group-text">
+                            <i class="bi bi-person-circle"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="fullName"
+                            placeholder="Full Name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="input-group custom-input">
+                        <span class="input-group-text">
+                            <i class="bi bi-envelope-fill"></i>
+                        </span>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            placeholder="Email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <!-- PHONE -->
+                    <div class="input-group custom-input">
+                        <span class="input-group-text">
+                            <i class="bi bi-telephone"></i>
+                        </span>
+
+                        <input
+                            type="tel"
+                            class="form-control"
+                            id="phone"
+                            placeholder="Phone Number"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="input-group custom-input">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            placeholder="Password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="input-group-text password-toggle"
+                            data-target="password"
+                            aria-label="Show password"
+                        >
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="input-group custom-input">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="confirmPassword"
+                            placeholder="Confirm Password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="input-group-text password-toggle"
+                            data-target="confirmPassword"
+                            aria-label="Show confirm password"
+                        >
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                    <!-- TERMS -->
+                    <div class="terms-section">
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required
+                        >
+
+                        <label for="terms">
+                            I agree to the
+                            <a href="#" id="termsLink">Terms & Conditions</a>
+                        </label>
+                    </div>
+
+                    <!-- MESSAGE -->
+                    <div id="signupMessage" class="signup-message"></div>
+
+                    <!-- SIGNUP BUTTON -->
+                    <button type="submit" class="btn signup-btn w-100">
+                        Sign Up
+                    </button>
+
+                    <!-- LOGIN LINK -->
+                    <div class="login-text">
+                        Already have an Account?
+                        <a href="index.html">Login</a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="signup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,587 @@
+
+/* =====================================
+   1. GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --food-orange: #ff7b27;
+    --input-bg: #eeeeee;
+    --text-color: #111111;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =====================================
+   2. MAIN PAGE
+===================================== */
+
+.signup-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #ffffff;
+}
+
+.signup-page > .row {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* =====================================
+   3. FOOD IMAGE
+===================================== */
+
+.signup-image-section {
+    position: relative;
+    min-height: 100vh;
+
+    background-image: url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=85&w=1200&auto=format&fit=crop");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.signup-image-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.65),
+        transparent 65%
+    );
+}
+
+.image-overlay {
+    position: absolute;
+    left: 8%;
+    bottom: 8%;
+    z-index: 1;
+    color: white;
+}
+
+.image-overlay h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 3vw, 45px);
+    color: var(--food-orange);
+    font-weight: bold;
+}
+
+.image-overlay p {
+    font-size: 16px;
+}
+
+/* =====================================
+   4. SIGNUP FORM SECTION
+===================================== */
+
+.signup-form-section {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(20px, 5vw, 65px);
+    background: #ffffff;
+}
+
+.signup-content {
+    width: 100%;
+    max-width: 520px;
+}
+/* =====================================
+   FOODPASS LOGO
+===================================== */
+
+.desktop-logo,
+.mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.foodpass-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.desktop-logo h2,
+.mobile-logo h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--food-orange);
+}
+
+/* DESKTOP: 992px and above */
+@media (min-width: 992px) {
+    .desktop-logo {
+        display: flex !important;
+    }
+
+    .mobile-logo {
+        display: none !important;
+    }
+}
+
+/* MOBILE AND TABLET: below 992px */
+@media (max-width: 991.98px) {
+    .desktop-logo {
+        display: none !important;
+    }
+
+    .mobile-logo {
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .mobile-logo .logo-icon {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+    }
+
+    .mobile-logo h2 {
+        font-size: 30px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 575.98px) {
+    .mobile-logo {
+        margin-bottom: 20px;
+    }
+
+    .mobile-logo .logo-icon {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+    }
+
+    .mobile-logo h2 {
+        font-size: 27px;
+    }
+}
+
+/* =====================================
+   7. INPUT FIELDS
+===================================== */
+
+.custom-input {
+    height: 48px;
+    margin-bottom: 13px;
+
+    border: 1px solid #777777;
+    border-radius: 8px;
+    overflow: hidden;
+
+    background: var(--input-bg);
+}
+
+.custom-input .input-group-text {
+    border: none;
+    background: var(--input-bg);
+    color: #222222;
+    padding-left: 12px;
+}
+
+.custom-input .form-control {
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    background: var(--input-bg);
+    font-size: 14px;
+}
+
+.custom-input .form-control::placeholder {
+    color: #777777;
+}
+
+.custom-input:focus-within {
+    border-color: var(--food-orange);
+}
+
+/* =====================================
+   8. PASSWORD VISIBILITY
+===================================== */
+
+.password-toggle {
+    cursor: pointer;
+    padding-right: 12px !important;
+}
+
+.password-toggle:hover {
+    color: var(--food-orange);
+}
+
+/* =====================================
+   9. TERMS AND CONDITIONS
+===================================== */
+
+.terms-section {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.terms-section input {
+    width: 14px;
+    height: 14px;
+
+    cursor: pointer;
+    accent-color: var(--food-orange);
+}
+
+.terms-section label {
+    font-size: 13px;
+    color: #222222;
+    cursor: pointer;
+}
+
+.terms-section a {
+    color: var(--food-orange);
+    text-decoration: none;
+}
+
+/* =====================================
+   10. SIGNUP BUTTON
+===================================== */
+
+.signup-btn {
+    height: 47px;
+
+    background: var(--food-orange);
+    border: 1px solid #333333;
+    border-radius: 9px;
+
+    color: #111111;
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    background: #ed6817;
+    color: #ffffff;
+}
+
+/* =====================================
+   11. LOGIN LINK
+===================================== */
+
+.login-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.login-text a {
+    color: var(--food-orange);
+    text-decoration: none;
+}
+
+/* =====================================
+   12. MESSAGE
+===================================== */
+
+.signup-message {
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.signup-message.error {
+    color: #dc3545;
+}
+
+.signup-message.success {
+    color: #198754;
+}
+
+/* =====================================
+   13. TABLET
+   Bootstrap MD: 768px - 991px
+===================================== */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    .signup-form-section {
+        padding: 45px;
+    }
+
+    .signup-content {
+        max-width: 480px;
+    }
+
+    .mobile-logo {
+        margin-bottom: 25px;
+    }
+
+    .mobile-logo .logo-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .mobile-logo h2 {
+        font-size: 32px;
+    }
+
+    .custom-input {
+        height: 50px;
+    }
+
+    .signup-btn {
+        height: 50px;
+    }
+}
+
+/* =====================================
+   14. MOBILE
+   Bootstrap XS and SM: below 768px
+===================================== */
+
+@media (max-width: 767.98px) {
+
+    .signup-form-section {
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        padding: 24px;
+    }
+
+    .signup-content {
+        max-width: 440px;
+    }
+
+    /* Mobile logo */
+
+    .desktop-logo {
+        display: none;
+    }
+
+    .mobile-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 22px;
+    }
+
+    .mobile-logo .logo-icon {
+        width: clamp(60px, 17vw, 75px);
+        height: clamp(60px, 17vw, 75px);
+        margin: 0 0 5px;
+    }
+
+    .mobile-logo .logo-icon i {
+        font-size: 38px;
+    }
+
+    .mobile-logo h2 {
+        font-size: clamp(23px, 6vw, 29px);
+    }
+
+    /* Heading */
+
+    .signup-heading {
+        text-align: center;
+        margin-bottom: 18px;
+    }
+
+    .signup-heading h3 {
+        font-size: clamp(17px, 4.5vw, 21px);
+    }
+
+    .signup-heading p {
+        font-size: 13px;
+    }
+
+    /* Inputs */
+
+    .custom-input {
+        height: 45px;
+        margin-bottom: 10px;
+    }
+
+    .custom-input .form-control {
+        font-size: 13px;
+    }
+
+    /* Terms */
+
+    .terms-section {
+        gap: 6px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+    }
+
+    .terms-section label {
+        font-size: 11px;
+    }
+
+    /* Button */
+
+    .signup-btn {
+        height: 44px;
+        font-size: 14px;
+    }
+
+    /* Login link */
+
+    .login-text {
+        font-size: 11px;
+        margin-top: 18px;
+    }
+}
+
+/* =====================================
+   15. EXTRA SMALL DEVICES
+   Bootstrap XS: below 576px
+===================================== */
+
+@media (max-width: 575.98px) {
+
+    .signup-form-section {
+        padding: 20px;
+    }
+
+    .signup-content {
+        max-width: 100%;
+    }
+
+    .mobile-logo {
+        margin-bottom: 20px;
+    }
+
+    .signup-heading {
+        margin-bottom: 15px;
+    }
+
+    .custom-input {
+        height: 42px;
+        margin-bottom: 9px;
+    }
+
+    .terms-section label {
+        font-size: 10px;
+    }
+
+    .signup-btn {
+        height: 42px;
+    }
+
+    .login-text {
+        font-size: 10px;
+    }
+}
+
+/* =====================================
+   16. SHORT SCREENS
+===================================== */
+
+@media (max-height: 700px) and (max-width: 991.98px) {
+
+    .signup-form-section {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .mobile-logo {
+        margin-bottom: 10px;
+    }
+
+    .mobile-logo .logo-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .mobile-logo .logo-icon i {
+        font-size: 28px;
+    }
+
+    .signup-heading {
+        margin-bottom: 10px;
+    }
+
+    .custom-input {
+        height: 38px;
+        margin-bottom: 7px;
+    }
+
+    .terms-section {
+        margin-bottom: 9px;
+    }
+
+    .signup-btn {
+        height: 39px;
+    }
+
+    .login-text {
+        margin-top: 10px;
+    }
+}
+.desktop-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.foodpass-logo {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    display: block;
+}
+
+.desktop-logo h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ff7b27;
+    letter-spacing: -0.5px;
+}

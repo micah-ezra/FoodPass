@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodPass | Menu</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<div class="menu-page">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg food-navbar">
+        <div class="container-fluid px-3 px-lg-4">
+
+            <a class="navbar-brand food-logo" href="home.html">
+                <span class="logo-icon">
+                     <img src="foodPass-logo.png" alt="FoodPass Logo" class="foodpass-logo">
+                </i></span>
+                <span>FoodPass</span>
+            </a>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#foodNavbar"
+                aria-controls="foodNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="foodNavbar">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="branches.html">Branches</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="menu.html" aria-current="page">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <a href="notifications.html" aria-label="Notifications"><i class="bi bi-bell"></i></a>
+                    <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
+                        <i class="bi bi-cart3"></i>
+                        <span id="cartCount">0</span>
+                    </a>
+                    <a href="settings.html" aria-label="Settings"><i class="bi bi-gear"></i></a>
+                    <a href="profile.html" class="profile-nav" aria-label="Profile">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="navbarUserName">Guest</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="menu-content container-fluid">
+
+        <!-- MENU HEADER -->
+        <section class="menu-header">
+            <div class="menu-heading">
+                <span class="menu-subtitle">DISCOVER OUR FOOD</span>
+                <h1>Our Menu</h1>
+                <p>Delicious food, freshly prepared just for you.</p>
+            </div>
+
+            <div class="menu-search">
+                <i class="bi bi-search"></i>
+                <input type="search" id="menuSearch"
+                    placeholder="Search your favorite food..."
+                    aria-label="Search food">
+                <button type="button" id="clearSearch" aria-label="Clear search">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- BRANCH MENU FILTER -->
+        <section class="branch-menu-filter">
+            <div class="branch-filter-label">
+                <i class="bi bi-shop"></i>
+                <div>
+                    <h5>Choose a Branch</h5>
+                    <p>Select a location to see the food available there.</p>
+                </div>
+            </div>
+            <select id="branchSelect" class="form-select" aria-label="Choose a branch">
+                <option value="all">All Branches</option>
+                <option value="city-mall">City Mall Branch</option>
+                <option value="university">University Branch</option>
+                <option value="downtown">Downtown Branch</option>
+            </select>
+        </section>
+
+        <!-- FOOD CATEGORIES -->
+        <section class="category-section">
+            <div class="category-heading">
+                <h5>Food Categories</h5>
+            </div>
+
+            <div class="category-list" id="categoryList">
+                <button class="category-btn active" data-category="All">
+                    <i class="bi bi-grid-fill"></i> All
+                </button>
+                <button class="category-btn" data-category="Burgers">
+                    <i class="bi bi-egg-fried"></i> Burgers
+                </button>
+                <button class="category-btn" data-category="Meals">
+                    <i class="bi bi-egg"></i> Meals
+                </button>
+                <button class="category-btn" data-category="Sides">
+                    <i class="bi bi-basket"></i> Sides
+                </button>
+                <button class="category-btn" data-category="Drinks">
+                    <i class="bi bi-cup-straw"></i> Drinks
+                </button>
+                <button class="category-btn" data-category="Desserts">
+                    <i class="bi bi-cake2"></i> Desserts
+                </button>
+            </div>
+        </section>
+
+        <!-- POPULAR FOOD -->
+        <section class="popular-section">
+            <div class="section-header">
+                <div>
+                    <h4>Popular Choices</h4>
+                    <p>Customer favorites you will surely love.</p>
+                </div>
+            </div>
+
+            <div class="row g-4" id="menuProducts">
+
+                <!-- CLASSIC CHEESEBURGER -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Burgers" data-name="Classic Cheeseburger" data-branches="city-mall,university,downtown">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop" alt="Classic Cheeseburger">
+                            <span class="food-badge">Bestseller</span>
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Burgers</span>
+                            <h5>Classic Cheeseburger</h5>
+                            <p>Juicy beef patty with cheese, lettuce and fresh vegetables.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · University · Downtown</span>
+                            <div class="food-bottom">
+                                <h6>₱149.00</h6>
+                                <button class="add-cart-btn" data-name="Classic Cheeseburger" data-price="149" aria-label="Add Classic Cheeseburger to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOUBLE BEEF BURGER -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Burgers" data-name="Double Beef Burger" data-branches="city-mall,downtown">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600&auto=format&fit=crop" alt="Double Beef Burger">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Burgers</span>
+                            <h5>Double Beef Burger</h5>
+                            <p>Double beef patties layered with cheese and special sauce.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · Downtown</span>
+                            <div class="food-bottom">
+                                <h6>₱189.00</h6>
+                                <button class="add-cart-btn" data-name="Double Beef Burger" data-price="189" aria-label="Add Double Beef Burger to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHICKEN RICE MEAL -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Meals" data-name="Chicken Rice Meal" data-branches="city-mall,university,downtown">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop" alt="Chicken Rice Meal">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Meals</span>
+                            <h5>Chicken Rice Meal</h5>
+                            <p>Tender chicken served with rice and fresh vegetables.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · University · Downtown</span>
+                            <div class="food-bottom">
+                                <h6>₱159.00</h6>
+                                <button class="add-cart-btn" data-name="Chicken Rice Meal" data-price="159" aria-label="Add Chicken Rice Meal to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRILLED CHICKEN -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Meals" data-name="Grilled Chicken" data-branches="city-mall,university">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&auto=format&fit=crop" alt="Grilled Chicken">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Meals</span>
+                            <h5>Grilled Chicken</h5>
+                            <p>Flavorful grilled chicken with a delicious savory glaze.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · University</span>
+                            <div class="food-bottom">
+                                <h6>₱179.00</h6>
+                                <button class="add-cart-btn" data-name="Grilled Chicken" data-price="179" aria-label="Add Grilled Chicken to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FRENCH FRIES -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Sides" data-name="French Fries" data-branches="city-mall,university,downtown">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&auto=format&fit=crop" alt="French Fries">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Sides</span>
+                            <h5>French Fries</h5>
+                            <p>Crispy golden fries with a perfectly seasoned flavor.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · University · Downtown</span>
+                            <div class="food-bottom">
+                                <h6>₱79.00</h6>
+                                <button class="add-cart-btn" data-name="French Fries" data-price="79" aria-label="Add French Fries to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHICKEN NUGGETS -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Sides" data-name="Chicken Nuggets" data-branches="city-mall,university">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=600&auto=format&fit=crop" alt="Chicken Nuggets">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Sides</span>
+                            <h5>Chicken Nuggets</h5>
+                            <p>Crispy chicken bites served with dipping sauce.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · University</span>
+                            <div class="food-bottom">
+                                <h6>₱99.00</h6>
+                                <button class="add-cart-btn" data-name="Chicken Nuggets" data-price="99" aria-label="Add Chicken Nuggets to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ICED COFFEE -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Drinks" data-name="Iced Coffee" data-branches="city-mall,university,downtown">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&auto=format&fit=crop" alt="Iced Coffee">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Drinks</span>
+                            <h5>Iced Coffee</h5>
+                            <p>Smooth and refreshing coffee served over ice.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · University · Downtown</span>
+                            <div class="food-bottom">
+                                <h6>₱89.00</h6>
+                                <button class="add-cart-btn" data-name="Iced Coffee" data-price="89" aria-label="Add Iced Coffee to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STRAWBERRY MILKSHAKE -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Drinks" data-name="Strawberry Milkshake" data-branches="university,downtown">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop" alt="Strawberry Milkshake">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Drinks</span>
+                            <h5>Strawberry Milkshake</h5>
+                            <p>Creamy strawberry milkshake with a sweet fruity taste.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> University · Downtown</span>
+                            <div class="food-bottom">
+                                <h6>₱109.00</h6>
+                                <button class="add-cart-btn" data-name="Strawberry Milkshake" data-price="109" aria-label="Add Strawberry Milkshake to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHOCOLATE CAKE -->
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                    data-category="Desserts" data-name="Chocolate Cake" data-branches="city-mall,downtown">
+                    <div class="food-card">
+                        <div class="food-image">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop" alt="Chocolate Cake">
+                        </div>
+                        <div class="food-details">
+                            <span class="food-category">Desserts</span>
+                            <h5>Chocolate Cake</h5>
+                            <p>Rich chocolate cake with smooth chocolate frosting.</p>
+                            <span class="food-location"><i class="bi bi-geo-alt-fill"></i> City Mall · Downtown</span>
+                            <div class="food-bottom">
+                                <h6>₱119.00</h6>
+                                <button class="add-cart-btn" data-name="Chocolate Cake" data-price="119" aria-label="Add Chocolate Cake to cart"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NO RESULTS -->
+            <div class="no-products" id="noProducts">
+                <i class="bi bi-search"></i>
+                <h5>No food found</h5>
+                <p>Try searching for another food item.</p>
+            </div>
+        </section>
+
+        <!-- ORDER CONFIRMATION MODAL -->
+        <div class="modal fade" id="orderModal" tabindex="-1"
+            aria-labelledby="orderModalTitle" aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content order-modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="orderModalTitle">
+                            Add to Cart
+                        </h5>
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="order-food-info">
+                            <img src="" alt="Selected food" id="orderFoodImage">
+
+                            <div class="order-food-details">
+                                <span>FOODPASS MENU</span>
+                                <h5 id="orderFoodName">Food Name</h5>
+                                <p id="orderFoodPrice">₱0.00</p>
+                            </div>
+                        </div>
+
+                        <div class="order-branch-section">
+                            <label for="orderFoodBranch">Pickup branch</label>
+                            <select id="orderFoodBranch" class="form-select"></select>
+                        </div>
+
+                        <div class="quantity-section">
+                            <label>Choose Quantity</label>
+
+                            <div class="quantity-control">
+                                <button type="button" id="decreaseQuantity"
+                                    aria-label="Decrease quantity">
+                                    <i class="bi bi-dash-lg"></i>
+                                </button>
+
+                                <span id="orderQuantity">1</span>
+
+                                <button type="button" id="increaseQuantity"
+                                    aria-label="Increase quantity">
+                                    <i class="bi bi-plus-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="order-subtotal">
+                            <span>Subtotal</span>
+                            <h5 id="orderSubtotal">₱0.00</h5>
+                        </div>
+
+                        <p class="order-confirm-note">
+                            <i class="bi bi-info-circle"></i>
+                            Please review your order before adding it to your cart.
+                        </p>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="cancel-order-btn"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="button" class="confirm-order-btn"
+                            id="confirmAddToCart">
+                            <i class="bi bi-cart-plus"></i>
+                            Confirm Add to Cart
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- CART NOTIFICATION -->
+        <div class="cart-notification" id="cartNotification">
+            <i class="bi bi-check-circle-fill"></i>
+            <span id="cartMessage">Added to cart!</span>
+        </div>
+
+    </main>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

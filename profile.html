@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | FoodPass</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg food-navbar">
+        <div class="container-fluid px-3 px-lg-4">
+
+            <a class="navbar-brand food-logo" href="home.html">
+                <span class="logo-icon">
+                     <img src="foodPass-logo.png" alt="FoodPass Logo" class="foodpass-logo">
+                </i></span>
+                <span>FoodPass</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#foodNavbar"
+                aria-controls="foodNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="foodNavbar">
+
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="branches.html">Branches</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="membership.html">Membership</a>
+                    </li>
+                </ul>
+
+                <div class="nav-icons">
+
+                    <a href="notifications.html" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                    </a>
+
+                    <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
+                        <i class="bi bi-cart3"></i>
+                        <span id="cartCount">0</span>
+                    </a>
+
+                    <a href="settings.html" aria-label="Settings">
+                        <i class="bi bi-gear"></i>
+                    </a>
+
+                    <a href="profile.html" class="active"
+                        aria-label="Profile" aria-current="page">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- PROFILE PAGE -->
+    <main class="profile-page">
+
+        <div class="container">
+
+            <!-- PAGE HEADER -->
+            <div class="profile-heading">
+                <p class="page-eyebrow">MY ACCOUNT</p>
+                <h1>My Profile</h1>
+                <p class="page-description">
+                    View and manage your FoodPass account information.
+                </p>
+            </div>
+
+
+            <!-- PROFILE OVERVIEW -->
+            <section class="profile-overview">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div class="profile-overview-info">
+                    <h2 id="profileName">Guest User</h2>
+                    <p id="profileEmail">No email address added</p>
+
+                    <span class="account-status">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Active Account
+                    </span>
+                </div>
+
+                <a href="settings.html" class="edit-profile-btn">
+                    <i class="bi bi-pencil-square"></i>
+                    Edit Profile
+                </a>
+
+            </section>
+
+
+            <!-- PROFILE CONTENT -->
+            <div class="row g-4 profile-content">
+
+                <!-- LEFT COLUMN -->
+                <div class="col-lg-8">
+
+                    <!-- PERSONAL INFORMATION -->
+                    <section class="profile-card">
+
+                        <div class="profile-card-heading">
+
+                            <div class="profile-section-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div>
+                                <h3>Personal Information</h3>
+                                <p>Your registered account details.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="profile-details">
+
+                            <div class="detail-item">
+                                <span class="detail-label">Full Name</span>
+                                <p id="detailName">Not provided</p>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">Email Address</span>
+                                <p id="detailEmail">Not provided</p>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">Phone Number</span>
+                                <p id="detailPhone">Not provided</p>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">Account Type</span>
+                                <p>Customer Account</p>
+                            </div>
+
+                        </div>
+
+                        <a href="settings.html" class="profile-text-link">
+                            Update personal information
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </section>
+
+
+                    <!-- DELIVERY ADDRESS -->
+                    <section class="profile-card">
+
+                        <div class="profile-card-heading">
+
+                            <div class="profile-section-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+
+                            <div>
+                                <h3>Delivery Address</h3>
+                                <p>Your saved delivery location.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="address-content">
+
+                            <div class="address-label">
+                                <i class="bi bi-house-door"></i>
+                                <span id="savedAddressLabel">Home Address</span>
+                            </div>
+
+                            <p id="savedAddress">
+                                No delivery address saved yet.
+                            </p>
+
+                            <p class="address-contact" id="savedAddressPhone">
+                                <i class="bi bi-telephone"></i>
+                                No contact number
+                            </p>
+
+                        </div>
+
+                        <a href="settings.html" class="profile-text-link">
+                            Manage delivery address
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </section>
+
+
+                    <!-- ORDER SUMMARY -->
+                    <section class="profile-card">
+
+                        <div class="profile-card-heading">
+
+                            <div class="profile-section-icon">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+
+                            <div>
+                                <h3>Order Summary</h3>
+                                <p>A quick overview of your FoodPass orders.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="order-summary">
+
+                            <div class="order-summary-item">
+                                <i class="bi bi-bag-check"></i>
+
+                                <div>
+                                    <h4 id="totalOrders">0</h4>
+                                    <p>Total Orders</p>
+                                </div>
+                            </div>
+
+                            <div class="order-summary-item">
+                                <i class="bi bi-clock-history"></i>
+
+                                <div>
+                                    <h4 id="pendingOrders">0</h4>
+                                    <p>Pending Orders</p>
+                                </div>
+                            </div>
+
+                            <div class="order-summary-item">
+                                <i class="bi bi-check-circle"></i>
+
+                                <div>
+                                    <h4 id="completedOrders">0</h4>
+                                    <p>Completed Orders</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <a href="orders.html" class="profile-text-link">
+                            View my orders
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN -->
+                <div class="col-lg-4">
+
+                    <!-- MEMBERSHIP -->
+                    <section class="profile-card membership-card">
+
+                        <div class="profile-card-heading">
+
+                            <div class="profile-section-icon">
+                                <i class="bi bi-award"></i>
+                            </div>
+
+                            <div>
+                                <h3>Membership</h3>
+                                <p>Your FoodPass membership.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="membership-content">
+
+                            <div class="membership-icon">
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+
+                            <h4 id="membershipName">No Active Membership</h4>
+
+                            <span class="membership-status" id="membershipStatus">
+                                Standard Account
+                            </span>
+
+                            <p id="membershipDescription">
+                                Explore our membership plans to enjoy more benefits.
+                            </p>
+
+                            <a href="membership.html" class="membership-btn">
+                                Explore Membership
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ACCOUNT SETTINGS -->
+                    <section class="profile-card account-card">
+
+                        <div class="profile-card-heading">
+
+                            <div class="profile-section-icon">
+                                <i class="bi bi-gear"></i>
+                            </div>
+
+                            <div>
+                                <h3>Account</h3>
+                                <p>Manage your account preferences.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="account-links">
+
+                            <a href="settings.html">
+                                <i class="bi bi-sliders"></i>
+                                <span>Account Settings</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+
+                            <a href="notifications.html">
+                                <i class="bi bi-bell"></i>
+                                <span>Notifications</span>
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- LOGOUT -->
+                    <section class="logout-card">
+
+                        <div class="logout-content">
+                            <div class="logout-icon">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </div>
+
+                            <div>
+                                <h3>Sign Out</h3>
+                                <p>Ready to leave your account?</p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="logout-btn" id="logoutBtn">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Log Out
+                        </button>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- LOGOUT CONFIRMATION MODAL -->
+    <div class="modal fade" id="logoutModal" tabindex="-1"
+        aria-labelledby="logoutModalLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content logout-modal">
+
+                <div class="modal-body text-center">
+
+                    <div class="logout-modal-icon">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </div>
+
+                    <h4 id="logoutModalLabel">Log Out?</h4>
+
+                    <p>
+                        Are you sure you want to log out of your FoodPass account?
+                    </p>
+
+                    <div class="logout-modal-actions">
+
+                        <button type="button" class="cancel-logout"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="button" class="confirm-logout"
+                            id="confirmLogout">
+                            Yes, Log Out
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CUSTOM JS -->
+    <script src="navbar.js"></script>
+    <script src="profile.js"></script>
+
+</body>
+</html>
