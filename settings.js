@@ -2,98 +2,331 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const profileKey = "foodpassCustomerProfile";
+    const accountsKey = "foodpassAccounts";
     const addressKey = "foodpassCustomerAddress";
     const notificationKey = "foodpassNotificationSettings";
-
 
     const profileForm = document.getElementById("profileForm");
     const addressForm = document.getElementById("addressForm");
     const passwordForm = document.getElementById("passwordForm");
 
+    const customerName = document.getElementById("customerName");
+    const customerEmail = document.getElementById("customerEmail");
+    const customerPhone = document.getElementById("customerPhone");
+
+    const addressLabel = document.getElementById("addressLabel");
+    const addressPhone = document.getElementById("addressPhone");
+    const streetAddress = document.getElementById("streetAddress");
+    const addressCity = document.getElementById("addressCity");
+    const addressProvince = document.getElementById("addressProvince");
+    const addressPostal = document.getElementById("addressPostal");
+    const addressNotes = document.getElementById("addressNotes");
+
+    const currentPassword = document.getElementById("currentPassword");
+    const newPassword = document.getElementById("newPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const orderNotifications = document.getElementById("orderNotifications");
+    const promoNotifications = document.getElementById("promoNotifications");
+    const saveNotifications = document.getElementById("saveNotifications");
+
+    const navbarUserName = document.getElementById("navbarUserName");
+    const cartCount = document.getElementById("cartCount");
+
+    function getStorage(key, defaultValue) {
+
+        try {
+
+            const data = JSON.parse(localStorage.getItem(key));
+
+            return data !== null ? data : defaultValue;
+
+        } catch (error) {
+
+            return defaultValue;
+
+        }
+
+    }
+
+    function normalizePhone(number) {
+
+        return String(number || "").replace(/[\s()-]/g, "");
+
+    }
+
+    function getCustomerProfile() {
+
+        return getStorage(profileKey, {});
+
+    }
+
+    function getAccounts() {
+
+        const accounts = getStorage(accountsKey, []);
+
+        return Array.isArray(accounts) ? accounts : [];
+
+    }
+
+    function findCustomerAccount(accounts, profile) {
+
+        const profileEmail = (profile.email || "").toLowerCase();
+        const profilePhone = normalizePhone(profile.phone);
+
+        return accounts.find(function (account) {
+
+            const accountEmail = (account.email || "").toLowerCase();
+            const accountPhone = normalizePhone(account.phone);
+
+            return (
+                (profileEmail !== "" && accountEmail === profileEmail) ||
+                (profilePhone !== "" && accountPhone === profilePhone)
+            );
+
+        });
+
+    }
+
     function loadProfile() {
 
-        const profile = JSON.parse(localStorage.getItem(profileKey)) || {};
+        const profile = getCustomerProfile();
 
-        document.getElementById("customerName").value = profile.name || "";
-        document.getElementById("customerEmail").value = profile.email || "";
-        document.getElementById("customerPhone").value = profile.phone || "";
+        if (customerName) {
+            customerName.value = profile.fullName || profile.name || "";
+        }
+
+        if (customerEmail) {
+            customerEmail.value = profile.email || "";
+        }
+
+        if (customerPhone) {
+            customerPhone.value = profile.phone || "";
+        }
+
+        if (navbarUserName) {
+
+            navbarUserName.textContent =
+                profile.fullName ||
+                profile.name ||
+                "Guest";
+
+        }
 
     }
 
     function loadAddress() {
 
-        const address = JSON.parse(localStorage.getItem(addressKey)) || {};
+        const address = getStorage(addressKey, {});
 
-        document.getElementById("addressLabel").value = address.label || "Home";
-        document.getElementById("addressPhone").value = address.phone || "";
-        document.getElementById("streetAddress").value = address.street || "";
-        document.getElementById("addressCity").value = address.city || "";
-        document.getElementById("addressProvince").value = address.province || "";
-        document.getElementById("addressPostal").value = address.postal || "";
-        document.getElementById("addressNotes").value = address.notes || "";
+        if (addressLabel) {
+            addressLabel.value = address.label || "Home";
+        }
+
+        if (addressPhone) {
+            addressPhone.value = address.phone || "";
+        }
+
+        if (streetAddress) {
+            streetAddress.value = address.street || "";
+        }
+
+        if (addressCity) {
+            addressCity.value = address.city || "";
+        }
+
+        if (addressProvince) {
+            addressProvince.value = address.province || "";
+        }
+
+        if (addressPostal) {
+            addressPostal.value = address.postal || "";
+        }
+
+        if (addressNotes) {
+            addressNotes.value = address.notes || "";
+        }
 
     }
-
-
 
     function loadNotifications() {
 
-        const settings = JSON.parse(localStorage.getItem(notificationKey)) || {};
+        const settings = getStorage(notificationKey, {});
 
-        document.getElementById("orderNotifications").checked =
-            settings.orderUpdates !== undefined ? settings.orderUpdates : true;
+        if (orderNotifications) {
+            orderNotifications.checked =
+                settings.orderUpdates !== undefined
+                    ? settings.orderUpdates
+                    : true;
+        }
 
-        document.getElementById("promoNotifications").checked =
-            settings.promotions !== undefined ? settings.promotions : false;
+        if (promoNotifications) {
+            promoNotifications.checked =
+                settings.promotions !== undefined
+                    ? settings.promotions
+                    : false;
+        }
 
     }
 
+    function updateCartCount() {
 
-    // LOAD ALL SAVED INFORMATION
+        const cart = getStorage("foodpassCart", []);
+
+        const totalQuantity = Array.isArray(cart)
+            ? cart.reduce(function (total, item) {
+
+                return total + Number(item.quantity || 0);
+
+            }, 0)
+            : 0;
+
+        if (cartCount) {
+            cartCount.textContent = totalQuantity;
+        }
+
+    }
+
     loadProfile();
     loadAddress();
     loadNotifications();
+    updateCartCount();
 
+    if (profileForm) {
 
-    profileForm.addEventListener("submit", function (event) {
+        profileForm.addEventListener("submit", function (event) {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        const profile = {
-            name: document.getElementById("customerName").value.trim(),
-            email: document.getElementById("customerEmail").value.trim(),
-            phone: document.getElementById("customerPhone").value.trim()
-        };
+            const fullNameValue = customerName.value.trim();
+            const emailValue = customerEmail.value.trim().toLowerCase();
+            const phoneValue = customerPhone.value.trim();
 
-        localStorage.setItem(profileKey, JSON.stringify(profile));
+            if (
+                fullNameValue === "" ||
+                emailValue === "" ||
+                phoneValue === ""
+            ) {
 
-        alert("Your profile information has been saved.");
+                alert("Please complete all profile fields.");
+                return;
 
-    });
+            }
 
+            const profile = getCustomerProfile();
+            const accounts = getAccounts();
 
-    addressForm.addEventListener("submit", function (event) {
+            const existingAccount = findCustomerAccount(accounts, profile);
 
-        event.preventDefault();
+            if (!existingAccount) {
 
-        const address = {
-            label: document.getElementById("addressLabel").value,
-            phone: document.getElementById("addressPhone").value.trim(),
-            street: document.getElementById("streetAddress").value.trim(),
-            city: document.getElementById("addressCity").value.trim(),
-            province: document.getElementById("addressProvince").value.trim(),
-            postal: document.getElementById("addressPostal").value.trim(),
-            notes: document.getElementById("addressNotes").value.trim()
-        };
+                alert("Your account could not be found. Please log in again.");
+                return;
 
-        localStorage.setItem(addressKey, JSON.stringify(address));
+            }
 
-        alert("Your delivery address has been saved.");
+            const duplicateEmail = accounts.find(function (account) {
 
-    });
+                return (
+                    account !== existingAccount &&
+                    (account.email || "").toLowerCase() === emailValue
+                );
 
+            });
 
+            if (duplicateEmail) {
 
+                alert("This email is already used by another account.");
+                return;
+
+            }
+
+            const duplicatePhone = accounts.find(function (account) {
+
+                return (
+                    account !== existingAccount &&
+                    normalizePhone(account.phone) === normalizePhone(phoneValue)
+                );
+
+            });
+
+            if (duplicatePhone) {
+
+                alert("This phone number is already used by another account.");
+                return;
+
+            }
+
+            existingAccount.fullName = fullNameValue;
+            existingAccount.email = emailValue;
+            existingAccount.phone = phoneValue;
+
+            localStorage.setItem(
+                accountsKey,
+                JSON.stringify(accounts)
+            );
+
+            const updatedProfile = {
+                ...profile,
+                fullName: fullNameValue,
+                email: emailValue,
+                phone: phoneValue,
+                isLoggedIn: true
+            };
+
+            localStorage.setItem(
+                profileKey,
+                JSON.stringify(updatedProfile)
+            );
+
+            loadProfile();
+
+            alert("Your profile information has been updated.");
+
+        });
+
+    }
+
+    if (addressForm) {
+
+        addressForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const address = {
+
+                label: addressLabel.value,
+                phone: addressPhone.value.trim(),
+                street: streetAddress.value.trim(),
+                city: addressCity.value.trim(),
+                province: addressProvince.value.trim(),
+                postal: addressPostal.value.trim(),
+                notes: addressNotes.value.trim()
+
+            };
+
+            if (
+                address.phone === "" ||
+                address.street === "" ||
+                address.city === "" ||
+                address.province === ""
+            ) {
+
+                alert("Please complete your delivery address.");
+                return;
+
+            }
+
+            localStorage.setItem(
+                addressKey,
+                JSON.stringify(address)
+            );
+
+            alert("Your delivery address has been saved.");
+
+        });
+
+    }
 
     document.querySelectorAll(".password-toggle").forEach(function (button) {
 
@@ -101,6 +334,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const input = document.getElementById(button.dataset.target);
             const icon = button.querySelector("i");
+
+            if (!input || !icon) return;
 
             if (input.type === "password") {
 
@@ -118,57 +353,116 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    if (passwordForm) {
 
-  
-    passwordForm.addEventListener("submit", function (event) {
+        passwordForm.addEventListener("submit", function (event) {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        const currentPassword = document.getElementById("currentPassword").value;
-        const newPassword = document.getElementById("newPassword").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
+            const currentPasswordValue = currentPassword.value;
+            const newPasswordValue = newPassword.value;
+            const confirmPasswordValue = confirmPassword.value;
 
-        if (newPassword.length < 8) {
+            if (
+                currentPasswordValue === "" ||
+                newPasswordValue === "" ||
+                confirmPasswordValue === ""
+            ) {
 
-            alert("Your new password must contain at least 8 characters.");
-            return;
+                alert("Please complete all password fields.");
+                return;
 
-        }
+            }
 
-        if (newPassword !== confirmPassword) {
+            if (newPasswordValue.length < 8) {
 
-            alert("The new password and confirmation password do not match.");
-            return;
+                alert("Your new password must contain at least 8 characters.");
+                newPassword.focus();
+                return;
 
-        }
+            }
 
-        if (currentPassword === newPassword) {
+            if (newPasswordValue !== confirmPasswordValue) {
 
-            alert("Your new password must be different from your current password.");
-            return;
+                alert("The new password and confirmation password do not match.");
 
-        }
+                confirmPassword.value = "";
+                confirmPassword.focus();
 
-        alert("Password form validated. Connect this section to your authentication backend to securely update the customer's password.");
+                return;
 
-        passwordForm.reset();
+            }
 
-    });
+            if (currentPasswordValue === newPasswordValue) {
 
+                alert("Your new password must be different from your current password.");
+                newPassword.value = "";
+                confirmPassword.value = "";
+                newPassword.focus();
 
-    document.getElementById("saveNotifications").addEventListener("click", function () {
+                return;
 
-        const settings = {
-            orderUpdates: document.getElementById("orderNotifications").checked,
-            promotions: document.getElementById("promoNotifications").checked
-        };
+            }
 
-        localStorage.setItem(notificationKey, JSON.stringify(settings));
+            const profile = getCustomerProfile();
+            const accounts = getAccounts();
 
-        alert("Your notification preferences have been saved.");
+            const existingAccount = findCustomerAccount(accounts, profile);
 
-    });
+            if (!existingAccount) {
 
+                alert("Your account could not be found. Please log in again.");
+                return;
+
+            }
+
+            if (existingAccount.password !== currentPasswordValue) {
+
+                alert("Your current password is incorrect.");
+
+                currentPassword.value = "";
+                currentPassword.focus();
+
+                return;
+
+            }
+
+            existingAccount.password = newPasswordValue;
+
+            localStorage.setItem(
+                accountsKey,
+                JSON.stringify(accounts)
+            );
+
+            alert("Your password has been changed successfully.");
+
+            passwordForm.reset();
+
+        });
+
+    }
+
+    if (saveNotifications) {
+
+        saveNotifications.addEventListener("click", function () {
+
+            const settings = {
+
+                orderUpdates: orderNotifications.checked,
+                promotions: promoNotifications.checked
+
+            };
+
+            localStorage.setItem(
+                notificationKey,
+                JSON.stringify(settings)
+            );
+
+            alert("Your notification preferences have been saved.");
+
+        });
+
+    }
 
     const menuLinks = document.querySelectorAll(".settings-menu-link");
 
@@ -177,7 +471,9 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", function () {
 
             menuLinks.forEach(function (item) {
+
                 item.classList.remove("active");
+
             });
 
             link.classList.add("active");
@@ -185,48 +481,5 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
-
-});
-document.addEventListener("DOMContentLoaded", function () {
-
-
-
-    function updateCartCount() {
-
-        const cart = JSON.parse(
-            localStorage.getItem("foodpassCart")
-        ) || [];
-
-        const totalQuantity = cart.reduce(function (total, item) {
-
-            return total + Number(item.quantity || 0);
-
-        }, 0);
-
-        const cartCount = document.getElementById("cartCount");
-
-        if (cartCount) {
-            cartCount.textContent = totalQuantity;
-        }
-
-    }
-
-    updateCartCount();
-
-});
-document.addEventListener("DOMContentLoaded", function () {
-
-    const navbarUserName = document.getElementById("navbarUserName");
-
-    const customerProfile = JSON.parse(
-        localStorage.getItem("foodpassCustomerProfile")
-    );
-
-    if (navbarUserName) {
-        navbarUserName.textContent =
-            customerProfile?.fullName ||
-            customerProfile?.name ||
-            "Guest";
-    }
 
 });
