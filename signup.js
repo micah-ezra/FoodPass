@@ -1,21 +1,18 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-
     const signupForm = document.getElementById("signupForm");
 
     const fullName = document.getElementById("fullName");
     const email = document.getElementById("email");
     const phone = document.getElementById("phone");
+
     const password = document.getElementById("password");
     const confirmPassword = document.getElementById("confirmPassword");
+
     const terms = document.getElementById("terms");
+    const termsLink = document.getElementById("termsLink");
 
     const signupMessage = document.getElementById("signupMessage");
-
-
-    // =====================================
-    // SHOW / HIDE PASSWORD
-    // =====================================
 
     const passwordToggles = document.querySelectorAll(".password-toggle");
 
@@ -24,22 +21,24 @@ document.addEventListener("DOMContentLoaded", function () {
         button.addEventListener("click", function () {
 
             const targetId = button.getAttribute("data-target");
-            const input = document.getElementById(targetId);
+            const targetInput = document.getElementById(targetId);
             const icon = button.querySelector("i");
 
-            if (!input || !icon) return;
+            if (!targetInput || !icon) return;
 
-            if (input.type === "password") {
+            if (targetInput.type === "password") {
 
-                input.type = "text";
-
+                targetInput.type = "text";
                 icon.classList.replace("bi-eye", "bi-eye-slash");
+
+                button.setAttribute("aria-label", "Hide password");
 
             } else {
 
-                input.type = "password";
-
+                targetInput.type = "password";
                 icon.classList.replace("bi-eye-slash", "bi-eye");
+
+                button.setAttribute("aria-label", "Show password");
 
             }
 
@@ -47,172 +46,202 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    signupForm.addEventListener("submit", function (event) {
 
-    // =====================================
-    // SIGN UP VALIDATION
-    // =====================================
+        event.preventDefault();
 
-    if (signupForm) {
+        // Get input values
+        const fullNameValue = fullName.value.trim();
+        const emailValue = email.value.trim().toLowerCase();
+        const phoneValue = phone.value.trim();
 
-        signupForm.addEventListener("submit", function (event) {
+        const passwordValue = password.value;
+        const confirmPasswordValue = confirmPassword.value;
 
-            event.preventDefault();
-
-            const nameValue = fullName.value.trim();
-            const emailValue = email.value.trim();
-            const phoneValue = phone.value.trim();
-
-            const passwordValue = password.value;
-            const confirmValue = confirmPassword.value;
-
-            signupMessage.textContent = "";
-            signupMessage.className = "signup-message";
+        // Clear previous message
+        showMessage("", "");
 
 
-            // CHECK EMPTY FIELDS
 
-            if (
-                nameValue === "" ||
-                emailValue === "" ||
-                phoneValue === "" ||
-                passwordValue === "" ||
-                confirmValue === ""
-            ) {
+        if (
+            fullNameValue === "" ||
+            emailValue === "" ||
+            phoneValue === "" ||
+            passwordValue === "" ||
+            confirmPasswordValue === ""
+        ) {
 
-                showMessage("Please complete all fields.", "error");
-                return;
+            showMessage("Please complete all fields.", "error");
+            return;
 
+        }
+
+        if (!terms.checked) {
+
+            showMessage(
+                "Please agree to the Terms & Conditions.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (passwordValue.length < 8) {
+
+            showMessage(
+                "Password must contain at least 8 characters.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (passwordValue !== confirmPasswordValue) {
+
+            showMessage(
+                "Passwords do not match.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        let accounts = [];
+
+        try {
+
+            accounts = JSON.parse(
+                localStorage.getItem("foodpassAccounts")
+            ) || [];
+
+            if (!Array.isArray(accounts)) {
+                accounts = [];
             }
 
+        } catch (error) {
 
-            // CHECK EMAIL
+            accounts = [];
 
-            if (!email.checkValidity()) {
-
-                showMessage("Please enter a valid email address.", "error");
-                email.focus();
-                return;
-
-            }
+        }
 
 
-            // CHECK PHONE NUMBER
+        const existingEmail = accounts.find(function (account) {
 
-            const phonePattern = /^[0-9+\-\s()]{7,20}$/;
-
-            if (!phonePattern.test(phoneValue)) {
-
-                showMessage("Please enter a valid phone number.", "error");
-                phone.focus();
-                return;
-
-            }
-
-
-            // CHECK PASSWORD LENGTH
-
-            if (passwordValue.length < 8) {
-
-                showMessage("Password must be at least 8 characters.", "error");
-                password.focus();
-                return;
-
-            }
-
-
-            // CHECK PASSWORD MATCH
-
-            if (passwordValue !== confirmValue) {
-
-                showMessage("Passwords do not match.", "error");
-                confirmPassword.focus();
-                return;
-
-            }
-
-
-            // CHECK TERMS
-
-            if (!terms.checked) {
-
-                showMessage("Please agree to the Terms & Conditions.", "error");
-                return;
-
-            }
-
-
-            // =====================================
-            // SAVE CUSTOMER INFORMATION
-            // =====================================
-
-            const customerProfile = {
-                fullName: nameValue,
-                email: emailValue,
-                phone: phoneValue,
-                isLoggedIn: true
-            };
-
-            try {
-
-                localStorage.setItem(
-                    "foodpassCustomerProfile",
-                    JSON.stringify(customerProfile)
-                );
-
-                showMessage(
-                    "Account created successfully!",
-                    "success"
-                );
-
-                // REDIRECT TO PROFILE PAGE
-
-                setTimeout(function () {
-
-                    window.location.href = "index.html";
-
-                }, 1000);
-
-            } catch (error) {
-
-                showMessage(
-                    "Unable to save account information. Please try again.",
-                    "error"
-                );
-
-            }
+            return (
+                (account.email || "").toLowerCase() === emailValue
+            );
 
         });
 
-    }
+        if (existingEmail) {
 
+            showMessage(
+                "This email is already registered. Please log in.",
+                "error"
+            );
 
-    // =====================================
-    // MESSAGE FUNCTION
-    // =====================================
+            return;
+
+        }
+
+     
+
+        function normalizePhone(number) {
+
+            return number.replace(/[\s()-]/g, "");
+
+        }
+
+        const existingPhone = accounts.find(function (account) {
+
+            return (
+                normalizePhone(account.phone || "") ===
+                normalizePhone(phoneValue)
+            );
+
+        });
+
+        if (existingPhone) {
+
+            showMessage(
+                "This phone number is already registered.",
+                "error"
+            );
+
+            return;
+
+        }
+
+       
+
+        const newAccount = {
+
+            fullName: fullNameValue,
+            email: emailValue,
+            phone: phoneValue,
+            password: passwordValue
+
+        };
+
+        // Add new account to registered accounts
+        accounts.push(newAccount);
+
+        // Save accounts
+        localStorage.setItem(
+            "foodpassAccounts",
+            JSON.stringify(accounts)
+        );
+
+     
+
+        localStorage.setItem(
+            "foodpassCustomerProfile",
+            JSON.stringify({
+
+                fullName: fullNameValue,
+                email: emailValue,
+                phone: phoneValue,
+                isLoggedIn: false
+
+            })
+        );
+
+   
+        showMessage(
+            "Account created successfully! Redirecting to login...",
+            "success"
+        );
+
+        signupForm.reset();
+
+        setTimeout(function () {
+
+            window.location.href = "index.html";
+
+        }, 1500);
+
+    });
+
 
     function showMessage(message, type) {
-
-        if (!signupMessage) return;
 
         signupMessage.textContent = message;
         signupMessage.className = "signup-message " + type;
 
     }
-
-
-    // =====================================
-    // TERMS AND CONDITIONS
-    // =====================================
-
-    const termsLink = document.getElementById("termsLink");
-
     if (termsLink) {
 
         termsLink.addEventListener("click", function (event) {
 
             event.preventDefault();
 
-            alert("Please read and agree to the FoodPass Terms & Conditions.");
+            alert(
+                "Please review the FoodPass Terms & Conditions before creating your account."
+            );
 
         });
 
