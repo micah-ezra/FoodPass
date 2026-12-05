@@ -16,9 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const googleLogin = document.getElementById("googleLogin");
     const facebookLogin = document.getElementById("facebookLogin");
 
-
-  
-
     if (togglePassword) {
 
         togglePassword.addEventListener("click", function () {
@@ -27,13 +24,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 password.type = "text";
 
-                eyeIcon.classList.replace("bi-eye", "bi-eye-slash");
+                eyeIcon.classList.replace(
+                    "bi-eye",
+                    "bi-eye-slash"
+                );
 
             } else {
 
                 password.type = "password";
 
-                eyeIcon.classList.replace("bi-eye-slash", "bi-eye");
+                eyeIcon.classList.replace(
+                    "bi-eye-slash",
+                    "bi-eye"
+                );
 
             }
 
@@ -41,21 +44,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
+    
     loginForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
         const emailValue = emailPhone.value.trim();
-        const passwordValue = password.value.trim();
+        const passwordValue = password.value;
 
         // Clear previous message
+        showMessage("", "");
 
-        loginMessage.textContent = "";
-        loginMessage.className = "login-message";
-
-
+        // =====================================
         // CHECK EMPTY FIELDS
+        // =====================================
 
         if (emailValue === "" || passwordValue === "") {
 
@@ -68,43 +70,103 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+      
+        let accounts = [];
 
-     
+        try {
 
-        // Get existing customer profile
-        let customerProfile = JSON.parse(
-            localStorage.getItem("foodpassCustomerProfile")
-        ) || {};
+            accounts = JSON.parse(
+                localStorage.getItem("foodpassAccounts")
+            ) || [];
 
-        // Use the saved profile name if available.
-        // Otherwise, use the email/phone as a temporary name.
-        const userName = customerProfile.fullName ||
-                         customerProfile.name ||
-                         emailValue.split("@")[0];
+            if (!Array.isArray(accounts)) {
+                accounts = [];
+            }
 
-        customerProfile = {
-            ...customerProfile,
-            fullName: userName,
-            emailPhone: emailValue,
+        } catch (error) {
+
+            accounts = [];
+
+        }
+
+
+        const enteredIdentifier = emailValue.toLowerCase();
+
+        function normalizePhone(number) {
+
+            return number.replace(/[\s()-]/g, "");
+
+        }
+
+        const enteredPhone = normalizePhone(emailValue);
+
+        // =====================================
+        // FIND EXISTING ACCOUNT
+        // =====================================
+
+        const existingAccount = accounts.find(function (account) {
+
+            const savedEmail = (account.email || "").toLowerCase();
+
+            const savedPhone = normalizePhone(
+                account.phone || ""
+            );
+
+            return (
+                savedEmail === enteredIdentifier ||
+                savedPhone === enteredPhone
+            );
+
+        });
+
+  
+
+        if (!existingAccount) {
+
+            showMessage(
+                "Account not found. Please sign up first.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (existingAccount.password !== passwordValue) {
+
+            showMessage(
+                "Incorrect password. Please try again.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const customerProfile = {
+
+            fullName: existingAccount.fullName,
+            email: existingAccount.email,
+            phone: existingAccount.phone,
             isLoggedIn: true
+
         };
 
-        // Save customer information
+        // Save logged-in customer
         localStorage.setItem(
             "foodpassCustomerProfile",
             JSON.stringify(customerProfile)
         );
 
-
-    
-
+        // Display success message
         showMessage(
             "Login successful! Redirecting...",
             "success"
         );
 
-        // Redirect to FoodPass Home Page
-
+        // Redirect to homepage
         setTimeout(function () {
 
             window.location.href = "home.html";
@@ -113,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
+  
 
     function showMessage(message, type) {
 
@@ -123,6 +185,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // =====================================
+    // FORGOT PASSWORD
+    // =====================================
 
     if (forgotPassword) {
 
@@ -138,7 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
+  
 
     if (googleLogin) {
 
@@ -149,6 +214,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+
+ 
 
     if (facebookLogin) {
 
